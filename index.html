@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>diffr — text diff viewer</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">diffr</span>
+    <span class="tagline">line diff with LCS alignment, change blocks and word-level highlights</span>
+  </header>
+
+  <main class="layout">
+    <section class="pane">
+      <div class="pane-head"><h2>Original</h2></div>
+      <textarea id="left" spellcheck="false"></textarea>
+    </section>
+    <section class="pane">
+      <div class="pane-head"><h2>Changed</h2></div>
+      <textarea id="right" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <section class="pane wide">
+    <div class="pane-head">
+      <h2>Diff</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div id="diff" class="diffview"></div>
+  </section>
+
+  <footer class="foot">
+    Diffs are computed locally with an LCS algorithm (degrading gracefully to a
+    plain remove/add view past 4000 lines instead of hanging). All text is
+    HTML-escaped before rendering, so diffed content can never inject markup.
+    No third-party scripts, no network calls.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
