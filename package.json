@@ -1,0 +1,10 @@
+{
+  "name": "diffr",
+  "version": "0.1.0",
+  "description": "Text diff viewer with LCS line diffing, inline word highlighting and stats. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.js"
+  }
+}
